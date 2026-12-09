@@ -122,7 +122,9 @@ def launch_setup(context, *args, **kwargs):
         # (it lives under config/moveit_configs/), so without this call
         # only OMPL would be loaded. Pilz PTP is what xarm_controller_node
         # actually requests for deterministic point-to-point moves.
-        pipelines=['ompl', 'pilz_industrial_motion_planner'],
+        # rsn 12-08: + CHOMP, the collision-free fallback of xarm_controller_node
+        # (config/xarm7/chomp_planning.yaml)
+        pipelines=['ompl', 'pilz_industrial_motion_planner', 'chomp'],
         default_planning_pipeline='pilz_industrial_motion_planner',
     ).to_moveit_configs()
     

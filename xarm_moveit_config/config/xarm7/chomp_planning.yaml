@@ -1,0 +1,19 @@
+# rsn 2026-12-08: load the CHOMP pipeline for the xArm7 too (MoveItConfigsBuilder auto-
+# discovers config/xarm7/*_planning.yaml; the base settings are merged from
+# config/moveit_configs/chomp_planning.yaml). CHOMP starts from the straight joint path
+# and pushes it away from obstacles: smooth, short and the same result for the same
+# request (no random sampling).
+planning_time_limit: 5.0
+max_iterations: 200
+max_iterations_after_collision_free: 5
+smoothness_cost_weight: 0.1
+obstacle_cost_weight: 1.0
+learning_rate: 0.01
+smoothness_cost_velocity: 0.0
+smoothness_cost_acceleration: 1.0
+smoothness_cost_jerk: 0.0
+use_stochastic_descent: false
+collision_clearance: 0.10
+collision_threshold: 0.07
+trajectory_initialization_method: "quintic-spline"
+max_recovery_attempts: 5
