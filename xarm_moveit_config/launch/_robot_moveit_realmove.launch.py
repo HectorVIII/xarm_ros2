@@ -127,6 +127,12 @@ def launch_setup(context, *args, **kwargs):
         pipelines=['ompl', 'pilz_industrial_motion_planner', 'chomp'],
         default_planning_pipeline='pilz_industrial_motion_planner',
     ).to_moveit_configs()
+    # 2026-12-13 (rsn): duration monitoring ON for the real robot (uf_ros_lib builder
+    # default False). Off, a stop that reached the JTC just after it finished a
+    # trajectory left the JTC goal CANCELING and MoveIt waited for it for ever (every
+    # later motion hung until a restart). On, MoveIt gives up after duration x 1.2 +
+    # 0.5 s (>= JTC goal_time 0.5 s after the end).
+    moveit_config.trajectory_execution['trajectory_execution.execution_duration_monitoring'] = True
     
     # robot description launch
     # xarm_description/launch/_robot_description.launch.py
