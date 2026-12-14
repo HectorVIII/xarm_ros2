@@ -4,7 +4,7 @@
 > [xArm-Developer/xarm_ros2](https://github.com/xArm-Developer/xarm_ros2) (branch
 > `humble`) for the robotic scrub nurse (RSN) on the xArm7. Use the branch
 > **`rsn-runtime`**: it is the version that runs on the robot. The main repository,
-> `rsn` (RSN_xArm7_ACT), pins its exact commit in `system/rsn.repos` and describes
+> `rsn` ([MA_Huitao_Sun_RSN_xArm7_ACT](https://github.com/SPARC-FAU/MA_Huitao_Sun_RSN_xArm7_ACT)), pins its exact commit in `system/rsn.repos` and describes
 > the whole system. Everything below this box is the upstream documentation.
 >
 > Changes on `rsn-runtime` (xArm7 only):
