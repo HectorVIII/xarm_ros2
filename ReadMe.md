@@ -1,5 +1,23 @@
 # xarm_ros2
 
+> **RSN fork.** This is a fork of the official
+> [xArm-Developer/xarm_ros2](https://github.com/xArm-Developer/xarm_ros2) (branch
+> `humble`) for the robotic scrub nurse (RSN) on the xArm7. Use the branch
+> **`rsn-runtime`**: it is the version that runs on the robot. The main repository,
+> `rsn` (RSN_xArm7_ACT), pins its exact commit in `system/rsn.repos` and describes
+> the whole system. Everything below this box is the upstream documentation.
+>
+> Changes on `rsn-runtime` (xArm7 only):
+>
+> | Area | Change |
+> |---|---|
+> | URDF (`xarm_description`) | 6-axis F/T sensor link (`ft_sensor_link`) between `link7` and the gripper; its visual fills the 52 mm flange-gripper gap |
+> | Joint limits (`xarm_moveit_config/config/xarm7/joint_limits.yaml`) | J2, J4, J6 clamped to the firmware joint ranges (1 deg margin), so MoveIt never plans a motion the controller rejects with C23 |
+> | Planning | CHOMP pipeline and Pilz limits for xArm7 (the `rsn` nodes fall back from OMPL to CHOMP) |
+> | Real-robot MoveIt launch | Trajectory execution duration monitoring on; `joint_state_publisher` at 100 Hz instead of 10 Hz (MoveIt waits for three unchanged joint states after every motion); `moveit_log_level` / `ros2_control_log_level` arguments |
+> | RViz (`xarm_moveit_config/rviz/moveit.rviz`) | Saved layout with ZED, D405, hand frame, delivery pose and instrument detection displays |
+> | `xarm_sdk/cxx` | SDK submodule pinned to the version used on the robot (clone with `--recursive`) |
+
 For simplified Chinese version: [简体中文版](./ReadMe_cn.md)
 
 ## 1. Introduction
