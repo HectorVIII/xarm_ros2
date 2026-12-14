@@ -164,7 +164,10 @@ def launch_setup(context, *args, **kwargs):
         executable='joint_state_publisher',
         name='joint_state_publisher',
         output='screen',
-        parameters=[{'source_list': ['{}{}/joint_states'.format(prefix.perform(context), hw_ns.perform(context))]}],
+        # rate 100 (default 10 Hz, 12-14 rsn): MoveIt reports a trajectory done only after 3
+        # unchanged /joint_states (waitForRobotToStop), at 10 Hz ~0.3-0.4 s after every move
+        parameters=[{'source_list': ['{}{}/joint_states'.format(prefix.perform(context), hw_ns.perform(context))],
+                     'rate': 100}],
         remappings=[
             ('follow_joint_trajectory', '{}{}_traj_controller/follow_joint_trajectory'.format(prefix.perform(context), xarm_type)),
         ],
